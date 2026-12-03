@@ -2592,7 +2592,7 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
                 "caseBuilding",
                 Map.of(
                     "isAdmin", "true"
-                ),`
+                ),
                 getTaskMap(
                     "printAndSendHoBundle",
                     "Print and send HO bundle and appeal reasons form",
