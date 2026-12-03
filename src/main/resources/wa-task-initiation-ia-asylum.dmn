@@ -293,7 +293,7 @@
           false</text>
         </inputExpression>
       </input>
-      <input id="InputClause_stf24wCurrentStatus" label="STF 24 Week Current Status" camunda:inputVariable="stf24wCurrentStatus">
+      <input id="InputClause_stf24wCurrentStatus" label="STF 24 Week Previous Status" camunda:inputVariable="stf24wCurrentStatus">
         <inputExpression id="LiteralExpression_stf24wCurrentStatus" typeRef="boolean">
           <text>if(additionalData != null
           and additionalData.Data != null
