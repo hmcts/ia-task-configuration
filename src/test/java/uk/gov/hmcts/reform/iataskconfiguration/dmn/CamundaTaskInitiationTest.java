@@ -2567,8 +2567,43 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
             getArgumentOf(
                 "confirmHOReviewMaintained",
                 null,
-                null,
+                Map.of(
+                    "isAdmin", "true",
+                    "isNotificationTurnedOff", "false"
+                ),
                 getTaskMap("printAndSendHoResponse", "Print and send HO response", "caseProgression")
+            ),
+            getArgumentOf(
+                "confirmHOReviewMaintained",
+                null,
+                Map.of(
+                    "isAdmin", "false",
+                    "isNotificationTurnedOff", "false"
+                ),
+                null
+            ),
+            getArgumentOf(
+                "confirmHOReviewMaintained",
+                null,
+                Map.of(
+                    "isNotificationTurnedOff", "false"
+                ),
+                null
+            ),
+            getArgumentOf(
+                "confirmHOReviewMaintained",
+                null,
+                Map.of(
+                    "isAdmin", "true",
+                    "isNotificationTurnedOff", "true"
+                ),
+                null
+            ),
+            getArgumentOf(
+                "confirmHOReviewMaintained",
+                null,
+                null,
+                null
             ),
             getArgumentOf(
                 "forceRequestCaseBuilding",
