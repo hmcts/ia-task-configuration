@@ -142,14 +142,14 @@ dependencyManagement {
     mavenBom 'com.fasterxml.jackson:jackson-bom:2.21.3'
   }
   dependencies {
-    dependencySet(group: 'org.junit.jupiter', version: '5.14.4') {
+    dependencySet(group: 'org.junit.jupiter', version: '5.14.5') {
       entry 'junit-jupiter'
       entry 'junit-jupiter-api'
       entry 'junit-jupiter-engine'
       entry 'junit-jupiter-params'
     }
 
-    dependencySet(group: 'org.junit.platform', version: '1.14.4') {
+    dependencySet(group: 'org.junit.platform', version: '1.14.5') {
       entry 'junit-platform-commons'
       entry 'junit-platform-engine'
       entry 'junit-platform-launcher'
