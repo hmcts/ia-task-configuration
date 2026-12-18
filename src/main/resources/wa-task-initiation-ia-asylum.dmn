@@ -24264,6 +24264,123 @@ else null</text>
           <text>"caseProgression"</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_0rej90v">
+        <inputEntry id="UnaryTests_0ofucbg">
+          <text>"removeStatutoryTimeframe24Weeks"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vcioi6">
+          <text>"awaitingRespondentEvidence","caseBuilding","caseUnderReview","respondentReview","submitHearingRequirements","listing","prepareForHearing","finalBundling","preHearing","decision","awaitingReasonsForAppeal","reasonsForAppealSubmitted","awaitingClarifyingQuestionsAnswers","clarifyingQuestionsAnswersSubmitted"
+</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1c4fbwl">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xxpxuy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0hjiptp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r6n65r">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_071v3fv">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0aa9i5d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cfj21d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ebs0nk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11ku2xy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mb431c">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_05kzsqw">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_17spqif">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1748ae5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ealaup">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qiwdn3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vfpix8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1hrlrhr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0q45mfk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jo5pmf">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06aeyvr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uwud97">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12ldqhe">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zr6358">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1twgjxf">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11tpxpg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a8ywtf">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kc9ry1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08c3jzv">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12dl9a5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mluzax">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01i0ibr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1tk9m81">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0j322eg">
+          <text>"delist24WeeksHearing"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rkarho">
+          <text>"De-list 24 week hearing"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16kwb3h">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_18p78m0">
+          <text>"caseProgression"</text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>
