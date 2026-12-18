@@ -2647,6 +2647,146 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
                     "caseProgression"
                 )
             ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "awaitingRespondentEvidence",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "caseBuilding",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "caseUnderReview",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "respondentReview",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "submitHearingRequirements",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "listing",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "prepareForHearing",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "finalBundling",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "preHearing",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "decision",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "awaitingReasonsForAppeal",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "reasonsForAppealSubmitted",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "awaitingClarifyingQuestionsAnswers",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
+            getArgumentOf(
+                "removeStatutoryTimeframe24Weeks",
+                "clarifyingQuestionsAnswersSubmitted",
+                emptyMap(),
+                getTaskMap(
+                    "delist24WeeksHearing",
+                    "De-list 24 week hearing",
+                    "caseProgression"
+                )
+            ),
             getArgumentOf("unknownEvent", null, null, null)
         );
 
@@ -3363,7 +3503,7 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertEquals(34, logic.getInputs().size());
         assertEquals(4, logic.getOutputs().size());
-        assertEquals(205, logic.getRules().size());
+        assertEquals(206, logic.getRules().size());
     }
 
     @ParameterizedTest

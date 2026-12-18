@@ -594,6 +594,10 @@ class CamundaTaskTypesTest extends DmnDecisionTableBaseUnitTest {
                 "Detained - Review additional Home Office evidence"
             ),
             getMap(
+                "delist24WeeksHearing",
+                "De-list 24 week hearing"
+            ),
+            getMap(
                 "detainedHearingException",
                 "Detained - Hearing exception"
             )
@@ -623,7 +627,7 @@ class CamundaTaskTypesTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertEquals(1, logic.getInputs().size());
         assertEquals(2, logic.getOutputs().size());
-        assertEquals(142, logic.getRules().size());
+        assertEquals(143, logic.getRules().size());
 
     }
 }

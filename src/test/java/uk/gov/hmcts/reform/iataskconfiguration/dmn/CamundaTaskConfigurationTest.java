@@ -612,6 +612,27 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
                 .expectedDueDateIntervalDays("5")
                 .build();
 
+        Scenario delist24weeksHearingScenario =
+            Scenario.builder()
+                .caseData(emptyMap())
+                .taskAttributes(Map.of("taskType", "delist24WeeksHearing"))
+                .expectedCaseNameValue(null)
+                .expectedAppealTypeValue("")
+                .expectedRegionValue("1")
+                .expectedLocationValue("227101")
+                .expectedIsDetainedAppellant(true)
+                .expectedLocationNameValue("Newport")
+                .expectedCaseManagementCategoryValue("")
+                .expectedWorkType("stf_24w_hearing_work")
+                .expectedReconfigureValue("true")
+                .expectedRoleCategory("ADMIN")
+                .expectedDescriptionValue("The statutory timeframe has been removed. Check case notes and directions" +
+                                              " - Review, delist or amend hearing as appropriate")
+                .expectedDueDateOrigin(dateOrigin)
+                .expectedDueDateIntervalDays("2")
+                .expectedMajorPriority("2000")
+                .build();
+
         return Stream.of(
             givenCaseDataIsMissedThenDefaultToTaylorHouseScenario,
             givenCaseDataIsPresentThenReturnNameAndValueScenario,
@@ -638,6 +659,7 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
             processApplicationLinkUnlinkAppealsScenario,
             detainedProcessApplicationLinkUnlinkAppealsScenario,
             processApplicationChangeHearingTypeScenario,
+            delist24weeksHearingScenario,
             detainedProcessApplicationChangeHearingTypeScenario
         );
     }
@@ -646,7 +668,7 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
     void if_this_test_fails_needs_updating_with_your_changes() {
         //The purpose of this test is to prevent adding new rows without being tested
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
-        assertEquals(37, logic.getRules().size());
+        assertEquals(38, logic.getRules().size());
     }
 
     @SuppressWarnings("checkstyle:indentation")
@@ -813,6 +835,11 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
         List<Map<String, Object>> hearingWork = List.of(Map.of(
             "name", "workType",
             "value", prefix + "hearing_work",
+            "canReconfigure", true
+        ));
+        List<Map<String, Object>> hearingWork24w = List.of(Map.of(
+            "name", "workType",
+            "value", "stf_24w_hearing_work",
             "canReconfigure", true
         ));
         List<Map<String, Object>> applications = List.of(Map.of(
@@ -988,6 +1015,7 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
             argumentsCreator("processApplicationChangeHearingType", applications, is24w),
             argumentsCreator("detainedProcessApplicationChangeHearingType", applications, is24w),
             argumentsCreator("reviewMigratedCase", reviewCase, is24w),
+            argumentsCreator("delist24WeeksHearing", hearingWork24w, is24w),
             argumentsCreator("detainedListCmr", hearingWork, is24w)
 
         );
@@ -1159,7 +1187,7 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
         "printAndSendAppealDecision", "detainedPrintAndSendAppealDecision",
         "printAndSendFTPADecision", "detainedPrintAndSendFTPADecision",
         "printAndSendReheardHearingRequirements", "detainedPrintAndSendReheardHearingRequirements",
-        "detainedListCmr"
+        "delist24WeeksHearing", "detainedListCmr"
 
     })
     void when_taskId_then_return_Admin_role_category(String taskType) {
@@ -1372,7 +1400,11 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
         if (!Objects.isNull(scenario.expectedDueDateIntervalDays())) {
             getExpectedValue(rules, "dueDateIntervalDays", scenario.expectedDueDateIntervalDays());
         }
-        getExpectedValueWithReconfigure(rules, "majorPriority", String.valueOf(5000), "true");
+        if (Objects.isNull(scenario.expectedMajorPriority)) {
+            getExpectedValueWithReconfigure(rules, "majorPriority", "5000", "true");
+        } else {
+            getExpectedValueWithReconfigure(rules, "majorPriority", scenario.expectedMajorPriority, "true");
+        }
         getExpectedValue(rules, "minorPriority", String.valueOf(500));
         getExpectedValue(rules, "priorityDateOriginRef", "dueDate");
         getExpectedValue(rules, "dueDateNonWorkingDaysOfWeek", "SATURDAY,SUNDAY");
@@ -2094,6 +2126,7 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
             Arguments.of("markAsPaid", fourteenDays),
             Arguments.of("cmrListed", twoDays),
             Arguments.of("detainedCmrUpdated", twoDays),
+            Arguments.of("delist24WeeksHearing", twoDays),
             Arguments.of("detainedListCmr", zeroDays)
         );
     }
@@ -2174,8 +2207,8 @@ class CamundaTaskConfigurationTest extends DmnDecisionTableBaseUnitTest {
                             String expectedCaseManagementCategoryValue, String expectedWorkType,
                             String expectedRoleCategory, String expectedDescriptionValue,
                             String expectedReconfigureValue, String expectedDueDateOrigin,
-                            String expectedDueDateIntervalDays, String expectedHearingId, String expectedHearingDate,
-                            Boolean expectedIsDetainedAppellant) {
+                            String expectedDueDateIntervalDays, String expectedMajorPriority, String expectedHearingId,
+                            String expectedHearingDate, Boolean expectedIsDetainedAppellant) {
     }
 
     @ParameterizedTest
