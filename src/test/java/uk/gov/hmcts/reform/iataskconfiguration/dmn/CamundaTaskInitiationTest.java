@@ -2647,6 +2647,36 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
                     "caseProgression"
                 )
             ),
+            getArgumentOf(
+                "queryManagementRaiseQuery",
+                null,
+                Map.of(
+                    "wasLatestQueryByStaff", "false"
+                ),
+                getTaskMap(
+                    "respondToQuery",
+                    "Respond to Query",
+                    null
+                )
+            ),
+            getArgumentOf(
+                "queryManagementRaiseQuery",
+                null,
+                emptyMap(),
+                getTaskMap(
+                    "respondToQuery",
+                    "Respond to Query",
+                    null
+                )
+            ),
+            getArgumentOf(
+                "queryManagementRaiseQuery",
+                null,
+                Map.of(
+                    "wasLatestQueryByStaff", "true"
+                ),
+                null
+            ),
             getArgumentOf("unknownEvent", null, null, null)
         );
 
@@ -2657,11 +2687,11 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
         String name,
         String processCategories
     ) {
-        return Map.of(
-            "taskId", taskId,
-            "name", name,
-            "processCategories", processCategories
-        );
+        Map<String, Object> map = new HashMap<>();
+        map.put("taskId", taskId);
+        map.put("name", name);
+        map.put("processCategories", processCategories);
+        return map;
     }
 
     private static Map<String, Object> getTaskMap(
@@ -3361,7 +3391,7 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
     void if_this_test_fails_needs_updating_with_your_changes() {
         //The purpose of this test is to prevent adding new rows without being tested
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
-        assertEquals(34, logic.getInputs().size());
+        assertEquals(35, logic.getInputs().size());
         assertEquals(4, logic.getOutputs().size());
         assertEquals(205, logic.getRules().size());
     }
@@ -3385,7 +3415,6 @@ class CamundaTaskInitiationTest extends DmnDecisionTableBaseUnitTest {
 
         assertEquals(dmnDecisionTableResult.getResultList(), expectation);
     }
-
 
     private static Map<String, Object> mapAdditionalData(String additionalData) {
         ObjectMapper mapper = new JsonMapper();
